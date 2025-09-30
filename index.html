@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panadería Tía Chocha — Inicio</title>
+  <meta name="description" content="Panadería Tía Chocha: pan fresco, pastelería artesanal y café. Pedidos online, gestión de almacén y pagos rápidos." />
+  <meta property="og:title" content="Panadería Tía Chocha — Inicio" />
+  <meta property="og:description" content="Pedidos, Almacén y Pago en un solo lugar. Fresco, artesanal y riquísimo." />
+  <meta name="theme-color" content="#f8e6c8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23c47a2c' d='M6 26c0-9 8-16 18-16s18 7 18 16-8 16-18 16S6 35 6 26z'/%3E%3Cpath fill='%23fff1e6' d='M24 10c6 0 11 4 13 9-2 2-7 4-13 4s-11-2-13-4c2-5 7-9 13-9z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header role="banner">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="Inicio">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <h1>Panadería Tía Chocha</h1>
+      </a>
+      <nav class="nav-actions" aria-label="Acciones principales">
+        <a class="btn secondary" href="#cta">Acceder</a>
+        <a class="btn" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container" role="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="tit-hero">
+      <div class="hero-card tilt">
+        <h2 id="tit-hero">Pan fresco, simple y honesto.</h2>
+        <p>Horneamos cada día con recetas artesanales y procesos cuidados. Desde tu casa o local, gestioná <strong>pedidos</strong>, controlá el <strong>almacén</strong> y realizá <strong>pagos</strong> en segundos.</p>
+        <div class="badges" aria-label="Atributos">
+          <span class="badge">🍞 Masa madre</span>
+          <span class="badge">☕ Café de especialidad</span>
+          <span class="badge">⚡ Respuesta rápida</span>
+          <span class="badge">🔒 Pagos seguros</span>
+        </div>
+      </div>
+      <figure class="hero-visual tilt" aria-label="Ilustración de horno y panes">
+        <div class="oven">
+          <!-- Simple ilustración inline SVG (sin dependencias externas) -->
+          <svg viewBox="0 0 540 360" role="img" aria-labelledby="ovenTitle ovenDesc">
+            <title id="ovenTitle">Horno panadero</title>
+            <desc id="ovenDesc">Un horno con bandejas y panes dorados</desc>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6d3a2"/>
+                <stop offset="100%" stop-color="#c47a2c"/>
+              </linearGradient>
+            </defs>
+            <rect x="40" y="40" width="460" height="280" rx="22" fill="#2d261f"/>
+            <rect x="60" y="60" width="420" height="240" rx="16" fill="#1f1a15" stroke="#4b3e34"/>
+            <rect x="80" y="90" width="380" height="45" rx="12" fill="#2a231d"/>
+            <rect x="80" y="155" width="380" height="45" rx="12" fill="#2a231d"/>
+            <rect x="80" y="220" width="380" height="45" rx="12" fill="#2a231d"/>
+            <!-- panes -->
+            <ellipse cx="150" cy="115" rx="42" ry="18" fill="url(#g1)"/>
+            <ellipse cx="280" cy="115" rx="42" ry="18" fill="url(#g1)"/>
+            <ellipse cx="410" cy="115" rx="42" ry="18" fill="url(#g1)"/>
+            <ellipse cx="200" cy="180" rx="42" ry="18" fill="url(#g1)"/>
+            <ellipse cx="330" cy="180" rx="42" ry="18" fill="url(#g1)"/>
+            <ellipse cx="260" cy="245" rx="42" ry="18" fill="url(#g1)"/>
+          </svg>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ===== CTA Cards ===== -->
+    <section id="cta" class="grid" aria-labelledby="cta-title">
+      <h2 id="cta-title" class="sr-only">Accesos principales</h2>
+
+      <!-- Pedidos -->
+      <article class="card tilt" aria-labelledby="tit-pedidos">
+        <h3 id="tit-pedidos">Pedidos</h3>
+        <p>Cargá, revisá y seguí el estado de tus pedidos. Integrado con detalle de productos y fechas de entrega.</p>
+        <a class="go" href="pedidos/index.html" aria-label="Ir a Pedidos" target="_blank">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h2l2 12h10l2-8H7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+          Ir a Pedidos
+        </a>
+      </article>
+
+      <!-- Almacén -->
+      <article class="card tilt" aria-labelledby="tit-almacen">
+        <h3 id="tit-almacen">Almacén</h3>
+        <p>Control de stock de harinas, levaduras, insumos y packaging. Alertas de reposición y lotes.</p>
+        <a class="go" href="almacen/index.html" aria-label="Ir a Almacén">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10l8-6 8 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z" stroke="currentColor" stroke-width="1.6"/><path d="M9 18v-6h6v6" stroke="currentColor" stroke-width="1.6"/></svg>
+          Ir a Almacén
+        </a>
+      </article>
+
+      <!-- Pago -->
+      <article class="card tilt" aria-labelledby="tit-pago">
+        <h3 id="tit-pago">Pago</h3>
+        <p>Generá enlaces de pago y registrá cobros. Soporta efectivo, QR y transferencias con comprobante.</p>
+        <a class="go" href="/pago.html" aria-label="Ir a Pago">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M7 14h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Ir a Pago
+        </a>
+      </article>
+    </section>
+
+    <!-- ===== Feature strip ===== -->
+    <section class="features" aria-label="Características">
+      <div class="feature"><span aria-hidden="true">🧾</span><div>
+        <strong>Facturación simple</strong><br><span class="small">Exportá pedidos a CSV o PDF desde la sección de Pagos.</span></div></div>
+      <div class="feature"><span aria-hidden="true">📦</span><div>
+        <strong>Lotes y vencimientos</strong><br><span class="small">Definí stocks mínimos y alertas de insumos críticos.</span></div></div>
+      <div class="feature"><span aria-hidden="true">📱</span><div>
+        <strong>Diseño responsive</strong><br><span class="small">Optimizado para móvil con gestos, teclas y accesibilidad.</span></div></div>
+    </section>
+
+    <!-- ===== Contacto / Footer teaser ===== -->
+    <section id="contacto" class="hero-card" aria-labelledby="tit-contacto" style="margin-top:24px">
+      <h3 id="tit-contacto">Contacto</h3>
+      <p>¿Consultas o sugerencias? Escribinos a <a href="mailto:hola@tiachocha.ar">hola@tiachocha.ar</a> o visitanos en Av. Pan 1234, Ciudad.</p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div>© <span id="year"></span> Panadería Tía Chocha · Hecho con ♥ en Argentina</div>
+      <div class="small">Privacidad · Términos · <a href="#contenido">Volver arriba</a></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

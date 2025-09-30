@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestión de Pedidos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Gestión de Pedidos</h1>
+          <div class="tabs" role="navigation" aria-label="Secciones">
+            <a href="#agregar" class="active">Agregar pedidos</a>
+            <a href="#eliminar">Eliminar pedidos</a>
+            <a href="#detalles">Detalles de pedidos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- Agregar pedidos -->
+      <section id="agregar" class="card">
+        <h2>Agregar pedidos</h2>
+        <p class="sub">Completa los campos y presiona <b>Guardar pedido</b>. Se almacenará en memoria (sin base de datos).</p>
+
+        <form id="formPedido" autocomplete="off">
+          <div class="row">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" placeholder="Juan Pérez" required />
+            </div>
+            <div class="field">
+              <label for="producto">Producto</label>
+              <input id="producto" name="producto" placeholder="Caja de alfajores" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="cantidad">Cantidad</label>
+              <input id="cantidad" name="cantidad" type="number" min="1" step="1" placeholder="1" required />
+            </div>
+            <div class="field">
+              <label for="fecha">Fecha de entrega</label>
+              <input id="fecha" name="fecha" type="date" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="responsable">Responsable</label>
+            <input id="responsable" name="responsable" placeholder="Responsable interno" required />
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; margin-top:6px;">
+            <button class="btn" type="submit">Guardar pedido</button>
+            <button class="btn ghost" type="button" id="limpiar">Limpiar</button>
+            <span class="chip" id="contador"><span class="dot"></span><span>0 pedidos cargados</span></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Eliminar pedidos (solo visual) -->
+      <section id="eliminar" class="card">
+        <h2>Eliminar pedidos</h2>
+        <p class="sub">Vista simulada de productos registrados (pensado para integrar a base de datos).</p>
+
+        <table class="table" aria-label="Pedidos simulados">
+          <thead>
+            <tr>
+              <th style="width:36px;"><input type="checkbox" aria-label="Seleccionar todos" disabled /></th>
+              <th>Cliente</th>
+              <th>Producto</th>
+              <th>Cant.</th>
+              <th>Entrega</th>
+              <th>Responsable</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyMock">
+            <tr>
+              <td><input type="checkbox" disabled /></td>
+              <td>María López</td>
+              <td>Pan integral</td>
+              <td>12</td>
+              <td>2025-09-22</td>
+              <td>Carolina</td>
+              <td><span class="chip"><span class="dot"></span> Pendiente</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" disabled /></td>
+              <td>Panadería Sol</td>
+              <td>Facturas surtidas</td>
+              <td>50</td>
+              <td>2025-09-20</td>
+              <td>Julián</td>
+              <td><span class="chip" style="border-color:#3b82f6;"><span class="dot" style="background:#60a5fa"></span> En curso</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" disabled /></td>
+              <td>Juan García</td>
+              <td>Tortas varias</td>
+              <td>5</td>
+              <td>2025-09-25</td>
+              <td>Belén</td>
+              <td><span class="chip" style="border-color:#22c55e;"><span class="dot" style="background:#22c55e"></span> Listo</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button class="btn danger" disabled title="Funcionalidad pendiente (requiere BD)">Eliminar seleccionados</button>
+          <button class="btn ghost" disabled title="Funcionalidad pendiente (requiere BD)">Recargar</button>
+        </div>
+      </section>
+
+      <!-- Detalles de pedidos -->
+      <section id="detalles" class="card" style="grid-column:1 / -1;">
+        <h2>Detalles de pedidos</h2>
+        <p class="sub">Puedes abrir un resumen editable de todos los pedidos cargados con el botón <b>Analizar pedidos</b>.</p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+          <button class="btn secondary" id="abrirModal">Analizar pedidos</button>
+          <button class="btn ghost" id="verEnPagina">Ver lista aquí</button>
+          <span class="muted">Sin base de datos: los datos viven en memoria del navegador.</span>
+        </div>
+
+        <div id="listaPagina" style="margin-top:14px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+      <header class="wrap" style="padding:6px 0 0;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 id="tituloModal">Análisis de pedidos</h3>
+          <span class="chip"><span class="dot"></span><span id="chipCount">0 pedidos</span></span>
+          <div class="right toolbar">
+            <button class="btn ghost" id="exportar">Exportar JSON</button>
+            <button class="btn danger" id="vaciar">Vaciar todo</button>
+            <button class="btn" id="cerrarModal">Cerrar</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap" style="padding-top:0;">
+        <div id="tablaContainer">
+          <div class="empty" id="vacioMsg">No hay pedidos cargados todavía.</div>
+        </div>
+        <p class="muted">Tip: haz clic en cualquier celda para editar (excepto la columna ID).</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 • Gestión de Pedidos — Panadería Tía Chocha.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
